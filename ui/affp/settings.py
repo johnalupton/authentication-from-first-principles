@@ -34,6 +34,8 @@ INSTALLED_APPS = [
     "corsheaders",
     "django_filters",
     "drf_spectacular",
+    # custom
+    "cookie_auth.apps.CookieAuthConfig",
 ]
 
 MIDDLEWARE = [
