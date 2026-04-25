@@ -3,8 +3,9 @@ URL configuration for affp project.
 """
 
 from affp.views import health
-from django.urls import path
+from django.urls import include, path
 
 urlpatterns = [
     path("health/", health),
+    path("cookie-auth/", include("cookie_auth.urls")),
 ]

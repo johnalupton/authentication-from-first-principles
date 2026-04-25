@@ -6,7 +6,9 @@ RUN dnf install -y \
     python3.13-pip \
     python3.13-devel \
     nmap-ncat \
-    shadow-utils
+    shadow-utils \
+    wget && \
+    dnf clean all
 
 # Set Python 3.13 as the default
 RUN alternatives --install /usr/bin/python python /usr/bin/python3.13 100 && \

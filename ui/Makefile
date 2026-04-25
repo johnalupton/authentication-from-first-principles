@@ -73,3 +73,6 @@ dshell:
 
 csu:
 	@$(DJANGO_MANAGE) createsuperuser --noinput
+
+create-cookie-user:
+	$(DJANGO_MANAGE) create_cookie_user --email "$(EMAIL)" --display-name "$(DISPLAYNAME)"

@@ -44,6 +44,7 @@ MIDDLEWARE = [
     "corsheaders.middleware.CorsMiddleware",
     "django.middleware.common.CommonMiddleware",
     "django.middleware.csrf.CsrfViewMiddleware",
+    "cookie_auth.middleware.CookieSessionMiddleware",  # custom middleware
     "django.middleware.clickjacking.XFrameOptionsMiddleware",
 ]
 
@@ -131,6 +132,14 @@ if CORS_ALLOW_CREDENTIALS and "*" in CORS_ALLOWED_ORIGINS:
 
 
 ENABLE_HTTPS_SECURITY = bool(int(os.environ.get("ENABLE_HTTPS_SECURITY", "1")))
+
+# settings to support CookieUser
+COOKIE_AUTH_SESSION_COOKIE_NAME = "affp_cookie_session"
+COOKIE_AUTH_SESSION_MAX_AGE_SECONDS = 60 * 60
+COOKIE_AUTH_SESSION_COOKIE_SAMESITE = "Lax"
+COOKIE_AUTH_SESSION_COOKIE_HTTPONLY = True
+COOKIE_AUTH_SESSION_COOKIE_SECURE = False
+# END settings to support CookieUser
 
 
 if ENABLE_HTTPS_SECURITY:

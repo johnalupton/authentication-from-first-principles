@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Your Profile</h1>
+<p>You are authenticated as:</p>
+<dl>
+    <dt>Email:</dt><dd>{{ cookie_user.email }}</dd>
+    <dt>Display name:</dt><dd>{{ cookie_user.display_name }}</dd>
+</dl>
+<form action="{% url 'cookie_auth:logout' %}" method="post">
+    {% csrf_token %}
+    <button type="submit">Logout</button>
+</form>
+{% endblock %}

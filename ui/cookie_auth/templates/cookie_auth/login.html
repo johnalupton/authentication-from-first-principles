@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Sign In</h1>
+<p>Please enter your email and password to continue.</p>
+<form method="post">
+    {% csrf_token %}
+    {% if form.non_field_errors %}
+        <div class="error">{{ form.non_field_errors }}</div>
+    {% endif %}
+    <label for="{{ form.email.id_for_label }}">Email</label>
+    {{ form.email }}{{ form.email.errors }}
+    <label for="{{ form.password.id_for_label }}">Password</label>
+    {{ form.password }}{{ form.password.errors }}
+    <button type="submit">Login</button>
+</form>
+{% endblock %}
