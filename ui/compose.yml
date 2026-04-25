@@ -1,4 +1,5 @@
 name: affp
+
 services:
   web:
     build: .
@@ -7,18 +8,18 @@ services:
       - .:/usr/src
     ports:
       - 8001:8001
-    # injected at run time rather than baked in
     env_file:
       - .env.dev
     healthcheck:
       test: [ "CMD", "wget", "-O", "-", "http://localhost:8001/health/" ]
-      interval: 30s
+      interval: 120s
       timeout: 5s
       retries: 5
       start_period: 10s
     restart: unless-stopped
     tty: true
     stdin_open: true
+
   pgadmin:
     image: dpage/pgadmin4:latest
     ports:
@@ -29,7 +30,6 @@ services:
       PGADMIN_CONFIG_SERVER_MODE: "False"
       PGADMIN_CONFIG_MASTER_PASSWORD_REQUIRED: "False" # pragma: allowlist secret
     volumes:
-      # use local server and password config
       - ./pgadmin/pgpass:/pgpass
       - ./pgadmin/servers.json:/pgadmin4/servers.json
       - pgadmin_tmp:/home/tmp
@@ -43,6 +43,7 @@ services:
       db:
         condition: service_healthy
     restart: unless-stopped
+
 volumes:
   postgres_data:
   pgadmin_tmp:
