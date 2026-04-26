@@ -6,6 +6,7 @@ from cookie_auth.models import CookieSession, CookieUser
 from django.conf import settings
 from django.http import HttpRequest, HttpResponse
 from django.shortcuts import redirect, render
+from django.urls import reverse
 from django.utils import timezone
 
 
@@ -15,9 +16,13 @@ def login_view(request: HttpRequest) -> HttpResponse:
 
     :param request: The incoming HTTP request.
     :type request: HttpRequest
-    :returns: The login page response or a redirect to the current-user page.
+    :returns: The login page response or a redirect to the requested next page.
     :rtype: HttpResponse
     """
+
+    default_next_url = reverse("cookie_auth:me")
+    next_url = request.POST.get("next") or request.GET.get("next") or default_next_url
+
     if request.method == "POST":
         form = CookieLoginForm(request.POST)
 
@@ -25,12 +30,20 @@ def login_view(request: HttpRequest) -> HttpResponse:
             email = form.cleaned_data["email"].lower()
             password = form.cleaned_data["password"]
 
-            cookie_user = CookieUser.objects.filter(email=email, is_active=True).first()
+            cookie_user = CookieUser.objects.filter(
+                email=email,
+                is_active=True,
+            ).first()
 
-            if cookie_user is not None and verify_password(password, cookie_user.password_hash):
+            if cookie_user is not None and verify_password(
+                password,
+                cookie_user.password_hash,
+            ):
                 raw_session_key = generate_session_key()
                 session_key_hash = hash_session_key(raw_session_key)
-                expires_at = timezone.now() + timedelta(seconds=settings.COOKIE_AUTH_SESSION_MAX_AGE_SECONDS)
+                expires_at = timezone.now() + timedelta(
+                    seconds=settings.COOKIE_AUTH_SESSION_MAX_AGE_SECONDS,
+                )
 
                 CookieSession.objects.create(
                     user=cookie_user,
@@ -38,14 +51,15 @@ def login_view(request: HttpRequest) -> HttpResponse:
                     expires_at=expires_at,
                 )
 
-                response = redirect("cookie_auth:me")
+                response = redirect(next_url)
                 response.set_cookie(
                     key=settings.COOKIE_AUTH_SESSION_COOKIE_NAME,
                     value=raw_session_key,
                     expires=expires_at,
                     httponly=settings.COOKIE_AUTH_SESSION_COOKIE_HTTPONLY,
                     secure=settings.COOKIE_AUTH_SESSION_COOKIE_SECURE,
-                    samesite=settings.COOKIE_AUTH_SESSION_COOKIE_SAMESITE,  # type: ignore
+                    samesite=settings.COOKIE_AUTH_SESSION_COOKIE_SAMESITE,  # type: ignore[arg-type]
+                    path="/",
                 )
                 return response
 
@@ -53,7 +67,14 @@ def login_view(request: HttpRequest) -> HttpResponse:
     else:
         form = CookieLoginForm()
 
-    return render(request, "cookie_auth/login.html", {"form": form})
+    return render(
+        request,
+        "cookie_auth/login.html",
+        {
+            "form": form,
+            "next_url": next_url,
+        },
+    )
 
 
 def logout_view(request: HttpRequest) -> HttpResponse:
@@ -75,6 +96,7 @@ def logout_view(request: HttpRequest) -> HttpResponse:
     response.delete_cookie(
         key=settings.COOKIE_AUTH_SESSION_COOKIE_NAME,
         samesite=settings.COOKIE_AUTH_SESSION_COOKIE_SAMESITE,  # type: ignore
+        path="/",
     )
     return response
 

@@ -44,6 +44,50 @@ This stage focuses on delegated authorisation: allowing a client to act on behal
 
 ---
 
+```mermaid
+
+flowchart TD
+    subgraph B["Browser"]
+        B1["Open /oauth2/login/"]
+        B2["Go to /oauth2/server/authorize/"]
+        B3["Go to /oauth2/callback/?code=...&state=..."]
+        B4["Submit 'Exchange code and save token'"]
+    end
+
+    subgraph C["Client app"]
+        C1["Generate and store state"]
+        C2["Build authorisation request"]
+        C3["Read code and state"]
+        C4["Validate state"]
+        C5["POST code to /oauth2/server/token/"]
+        C6["Receive and save access token"]
+    end
+
+    subgraph S["OAuth2 server"]
+        S1["Validate request and consent"]
+        S2["Issue authorisation code"]
+        S3["Validate client and code"]
+        S4["Issue access token"]
+    end
+
+    B1 --> C1
+    C1 --> C2
+    C2 -- "front-channel" --> B2
+    B2 --> S1
+    S1 --> S2
+    S2 -- "front-channel" --> B3
+    B3 --> C3
+    C3 --> C4
+    C4 --> B4
+    B4 --> C5
+    C5 -- "back-channel" --> S3
+    S3 --> S4
+    S4 -- "back-channel" --> C6
+
+```
+
+---
+
 ### 3. OpenID Connect (authentication layer)
 
 An OpenID Connect layer built on top of the OAuth implementation, including:

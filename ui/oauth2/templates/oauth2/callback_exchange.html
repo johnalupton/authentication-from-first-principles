@@ -1,0 +1,75 @@
+{% load static %}
+
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>OAuth2 token exchange step</title>
+    <link rel="stylesheet" href="{% static 'css/styles.css' %}">
+</head>
+<body>
+    <nav>
+        <a href="{% url 'oauth2:login' %}">Restart OAuth2 flow</a>
+        <a href="{% url 'oauth2:me' %}">OAuth2 me</a>
+    </nav>
+
+    <main>
+        <section class="card">
+            <p class="eyebrow">OAuth2 client</p>
+
+            <h1>Step 4: Exchange code for access token</h1>
+
+            <p>
+                This page represents the OAuth2 client exchanging the
+                authorisation code for an access token.
+            </p>
+
+            <p>
+                The browser submitted the code to the client app. The client app
+                then made a server-side back-channel request to the token
+                endpoint.
+            </p>
+        </section>
+
+        <section class="card">
+            <h2>Token exchange result</h2>
+
+            <dl class="data-list">
+                <dt>Resource owner</dt>
+                <dd><code>{{ resource_owner.email }}</code></dd>
+
+                <dt>Client</dt>
+                <dd><code>{{ client.name }}</code></dd>
+
+                <dt>Token type</dt>
+                <dd><code>{{ token_type }}</code></dd>
+
+                <dt>Scope</dt>
+                <dd><code>{{ scope }}</code></dd>
+
+                <dt>Expires in</dt>
+                <dd><code>{{ expires_in }} seconds</code></dd>
+
+                <dt>Stored token</dt>
+                <dd><code>{{ masked_access_token }}</code></dd>
+            </dl>
+        </section>
+
+        <section class="card">
+            <h2>Next step</h2>
+
+            <p>
+                Continue to the client-side <code>/oauth2/me/</code> page. That
+                page will use the stored access token to call the protected
+                resource endpoint.
+            </p>
+
+            <form method="get" action="{% url 'oauth2:me' %}">
+                <button type="submit">
+                    Continue to OAuth2 me
+                </button>
+            </form>
+        </section>
+    </main>
+</body>
+</html>

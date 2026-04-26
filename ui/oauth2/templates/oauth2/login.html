@@ -1,0 +1,77 @@
+{% load static %}
+
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>OAuth2 login step</title>
+    <link rel="stylesheet" href="{% static 'css/styles.css' %}">
+</head>
+<body>
+    <nav>
+        <a href="{% url 'oauth2:grant' %}?client_id={{ client_id }}&scope={{ scope }}">Grant access</a>
+        <a href="{% url 'oauth2:me' %}">OAuth2 me</a>
+    </nav>
+
+    <main>
+        <section class="card">
+            <p class="eyebrow">OAuth2 client</p>
+
+            <h1>Step 1: Start authorisation request</h1>
+
+            <p>
+                This page represents the OAuth2 client preparing a front-channel
+                authorisation request.
+            </p>
+
+            <p>
+                The client generates a <code>state</code> value, stores it in a
+                short-lived cookie, and sends the same value to the authorisation
+                server.
+            </p>
+        </section>
+
+        <section class="card">
+            <h2>Request parameters</h2>
+
+            <dl class="data-list">
+                <dt>response_type</dt>
+                <dd><code>{{ response_type }}</code></dd>
+
+                <dt>client_id</dt>
+                <dd><code>{{ client_id }}</code></dd>
+
+                <dt>redirect_uri</dt>
+                <dd><code>{{ redirect_uri }}</code></dd>
+
+                <dt>scope</dt>
+                <dd><code>{{ scope }}</code></dd>
+
+                <dt>state</dt>
+                <dd><code>{{ state }}</code></dd>
+            </dl>
+        </section>
+
+        <section class="card">
+            <h2>Next step</h2>
+
+            <p>
+                Continue to send the browser to the OAuth2 authorisation
+                endpoint with these values in the query string.
+            </p>
+
+            <form method="get" action="{% url 'oauth2:authorize' %}">
+                <input type="hidden" name="response_type" value="{{ response_type }}">
+                <input type="hidden" name="client_id" value="{{ client_id }}">
+                <input type="hidden" name="redirect_uri" value="{{ redirect_uri }}">
+                <input type="hidden" name="scope" value="{{ scope }}">
+                <input type="hidden" name="state" value="{{ state }}">
+
+                <button type="submit">
+                    Continue to authorisation server
+                </button>
+            </form>
+        </section>
+    </main>
+</body>
+</html>

@@ -1,0 +1,80 @@
+{% load static %}
+
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>Grant OAuth2 access</title>
+    <link rel="stylesheet" href="{% static 'css/styles.css' %}">
+</head>
+<body>
+    <nav>
+        <a href="{% url 'oauth2:login' %}">Start OAuth2 flow</a>
+        <a href="{% url 'oauth2:me' %}">OAuth2 me</a>
+    </nav>
+
+    <main>
+        <section class="card">
+            <p class="eyebrow">OAuth2 consent</p>
+
+            <h1>Grant OAuth2 access</h1>
+
+            <p>
+                This page represents the resource owner explicitly granting a
+                client application access to a requested OAuth2 scope.
+            </p>
+        </section>
+
+        <section class="card">
+            <h2>Grant details</h2>
+
+            <dl class="data-list">
+                <dt>Resource owner</dt>
+                <dd><code>{{ resource_owner.email }}</code></dd>
+
+                <dt>Client</dt>
+                <dd><code>{{ client.name }}</code></dd>
+
+                <dt>Client ID</dt>
+                <dd><code>{{ client.client_id }}</code></dd>
+
+                <dt>Requested scope</dt>
+                <dd><code>{{ scope }}</code></dd>
+            </dl>
+        </section>
+
+        <section class="card">
+            {% if existing_consent %}
+                <h2>Consent already exists</h2>
+
+                <p>
+                    This client already has active consent for this scope.
+                </p>
+
+                <form method="get" action="{% url 'oauth2:login' %}">
+                    <button type="submit">
+                        Continue OAuth2 flow
+                    </button>
+                </form>
+            {% else %}
+                <h2>Allow access</h2>
+
+                <p>
+                    If you continue, this resource owner will grant the client
+                    access to the requested scope.
+                </p>
+
+                <form method="post">
+                    {% csrf_token %}
+                    <input type="hidden" name="client_id" value="{{ client.client_id }}">
+                    <input type="hidden" name="scope" value="{{ scope }}">
+
+                    <button type="submit">
+                        Allow client access
+                    </button>
+                </form>
+            {% endif %}
+        </section>
+    </main>
+</body>
+</html>

@@ -1,0 +1,88 @@
+{% load static %}
+
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>OAuth2 protected resource result</title>
+    <link rel="stylesheet" href="{% static 'css/styles.css' %}">
+</head>
+<body>
+    <nav>
+        <a href="{% url 'oauth2:login' %}">Restart OAuth2 flow</a>
+        <a href="{% url 'oauth2:grant' %}?client_id={{ client.client_id }}&scope={{ scope }}">Grant access</a>
+    </nav>
+
+    <main>
+        <section class="card">
+            <p class="eyebrow">OAuth2 client</p>
+
+            <h1>Step 5: Use access token</h1>
+
+            <p>
+                This page represents the OAuth2 client using its stored access
+                token to call a protected resource.
+            </p>
+
+            <p>
+                The browser did not call the protected resource directly. The
+                client app loaded the stored token and sent it as a bearer token
+                to the resource endpoint.
+            </p>
+        </section>
+
+        <section class="card">
+            <h2>Client-side token state</h2>
+
+            <dl class="data-list">
+                <dt>Resource owner</dt>
+                <dd><code>{{ resource_owner.email }}</code></dd>
+
+                <dt>Client</dt>
+                <dd><code>{{ client.name }}</code></dd>
+
+                <dt>Scope</dt>
+                <dd><code>{{ scope }}</code></dd>
+
+                <dt>Token type</dt>
+                <dd><code>{{ token_type }}</code></dd>
+
+                <dt>Stored token</dt>
+                <dd><code>{{ masked_access_token }}</code></dd>
+            </dl>
+        </section>
+
+        <section class="card">
+            <h2>Protected resource response</h2>
+
+            <dl class="data-list">
+                <dt>Email</dt>
+                <dd><code>{{ profile.email }}</code></dd>
+
+                <dt>Display name</dt>
+                <dd><code>{{ profile.display_name }}</code></dd>
+
+                <dt>Client</dt>
+                <dd><code>{{ profile.client }}</code></dd>
+
+                <dt>Scope</dt>
+                <dd><code>{{ profile.scope }}</code></dd>
+            </dl>
+        </section>
+
+        <section class="card">
+            <h2>What this proves</h2>
+
+            <p>
+                The OAuth2 client now has delegated access. It can call the
+                protected resource because it has a valid access token.
+            </p>
+
+            <p>
+                This is authorisation, not identity login. The access token says
+                what the client can access, not primarily who the user is.
+            </p>
+        </section>
+    </main>
+</body>
+</html>
