@@ -37,6 +37,7 @@ INSTALLED_APPS = [
     # custom
     "cookie_auth.apps.CookieAuthConfig",
     "oauth2.apps.Oauth2Config",
+    "oidc.apps.OidcConfig",
 ]
 
 MIDDLEWARE = [
@@ -159,6 +160,32 @@ OAUTH2_AUTHORISATION_CODE_TTL_SECONDS = 10
 OAUTH2_ACCESS_TOKEN_TTL_SECONDS = 300
 
 # END settings for OAuth2
+
+# settings for OIDC
+OIDC_DEMO_CLIENT_ID = os.environ["OIDC_DEMO_CLIENT_ID"]
+OIDC_DEMO_CLIENT_SECRET = os.environ["OIDC_DEMO_CLIENT_SECRET"]
+OIDC_DEMO_REDIRECT_URI = os.environ["OIDC_DEMO_REDIRECT_URI"]
+OIDC_DEMO_SCOPE = os.environ["OIDC_DEMO_SCOPE"]
+
+OIDC_STATE_COOKIE_NAME = "affp_oidc_state"
+OIDC_STATE_COOKIE_MAX_AGE_SECONDS = 300
+OIDC_STATE_COOKIE_SECURE = False
+
+OIDC_NONCE_COOKIE_NAME = "affp_oidc_nonce"
+OIDC_NONCE_COOKIE_MAX_AGE_SECONDS = 300
+OIDC_NONCE_COOKIE_SECURE = False
+
+
+OIDC_SERVER_SUPPORTED_SCOPES = ["openid", "profile", "email"]
+OIDC_AUTHORISATION_CODE_TTL_SECONDS = 10
+
+# ui/settings.py
+
+OIDC_ACCESS_TOKEN_TTL_SECONDS = 300
+OIDC_ID_TOKEN_TTL_SECONDS = 300
+OIDC_ISSUER = "http://localhost:8001/oidc/server/"
+
+# END settings for OIDC
 
 
 if ENABLE_HTTPS_SECURITY:

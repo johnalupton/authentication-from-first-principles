@@ -166,3 +166,11 @@ form button:hover {
         margin-bottom: 0.75rem;
     }
 }
+.token-block {
+    padding: 1rem;
+    border: 1px solid var(--colour-border);
+    border-radius: var(--radius);
+    background-color: #f1f1f1;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}

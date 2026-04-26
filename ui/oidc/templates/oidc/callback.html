@@ -1,0 +1,75 @@
+{% load static %}
+
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>OIDC callback step</title>
+    <link rel="stylesheet" href="{% static 'css/styles.css' %}">
+</head>
+<body>
+    <nav>
+        <a href="{% url 'oidc:login' %}">Restart OIDC flow</a>
+        <a href="{% url 'oidc:me' %}">OIDC me</a>
+    </nav>
+
+    <main>
+        <section class="card">
+            <p class="eyebrow">OIDC client</p>
+
+            <h1>Step 3: Receive callback</h1>
+
+            <p>
+                This page represents the OIDC client receiving the browser
+                redirect from the provider.
+            </p>
+
+            <p>
+                The client has received an authorisation code and has validated
+                that the returned <code>state</code> matches the state cookie
+                created at the start of the flow.
+            </p>
+        </section>
+
+        <section class="card">
+            <h2>Callback values</h2>
+
+            <dl class="data-list">
+                <dt>Authorisation code</dt>
+                <dd><code>{{ authorisation_code }}</code></dd>
+
+                <dt>Returned state</dt>
+                <dd><code>{{ returned_state }}</code></dd>
+
+                <dt>Stored state</dt>
+                <dd><code>{{ stored_state }}</code></dd>
+
+                <dt>State valid</dt>
+                <dd><code>True</code></dd>
+
+                <dt>Stored nonce</dt>
+                <dd><code>{{ stored_nonce }}</code></dd>
+            </dl>
+        </section>
+
+        <section class="card">
+            <h2>Next step</h2>
+
+            <p>
+                Continue to exchange the authorisation code for tokens. The OIDC
+                token response will include an <code>id_token</code>, and the
+                client will check that the ID token contains the stored nonce.
+            </p>
+
+            <form method="post" action="{% url 'oidc:callback_exchange' %}">
+                {% csrf_token %}
+                <input type="hidden" name="code" value="{{ authorisation_code }}">
+
+                <button type="submit">
+                    Exchange code for OIDC tokens
+                </button>
+            </form>
+        </section>
+    </main>
+</body>
+</html>
