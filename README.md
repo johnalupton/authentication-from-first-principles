@@ -123,3 +123,84 @@ This repository builds authentication and authorisation from the ground up:
 - OpenID Connect for standardised authentication
 
 It is intended as both a learning exercise and a discussion artefact.
+
+---
+
+## Local setup (from <project-root>/ui)
+
+### 1. Create `.env.dev`
+
+```bash
+cp .env.example .env.dev
+```
+
+### 2. Build and start
+
+```bash
+make build
+make up
+make migrate
+```
+
+### 3. Create a cookie-auth demo user
+
+```bash
+make create-cookie-user EMAIL="a@b.com" DISPLAYNAME="Alice"
+```
+
+Use this user to log in during the cookie-auth, OAuth2, and OIDC demo flows.
+
+### 4. Create demo OAuth2 and OIDC clients
+
+Create the OAuth2 client:
+
+```bash
+make create-oauth2-client NAME="Demo OAuth2 Client"
+```
+
+Copy the printed `Client ID` and `Client secret` into `.env.dev`:
+
+```dotenv
+OAUTH2_DEMO_CLIENT_ID=PASTE_CLIENT_ID
+OAUTH2_DEMO_CLIENT_SECRET=PASTE_CLIENT_SECRET
+```
+
+Create the OIDC client:
+
+```bash
+make create-oidc-client NAME="Demo OIDC Client"
+```
+
+Copy the printed `Client ID` and `Client secret` into `.env.dev`:
+
+```dotenv
+OIDC_DEMO_CLIENT_ID=PASTE_CLIENT_ID
+OIDC_DEMO_CLIENT_SECRET=PASTE_CLIENT_SECRET
+```
+
+### 5. Restart after editing `.env.dev`
+
+```bash
+make down
+make up
+```
+
+### 6. Open the demos
+
+Cookie auth:
+
+```text
+http://localhost:8001/cookie-auth/login/
+```
+
+OAuth2:
+
+```text
+http://localhost:8001/oauth2/login/
+```
+
+OIDC:
+
+```text
+http://localhost:8001/oidc/login/
+```
