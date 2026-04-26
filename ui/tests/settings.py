@@ -13,6 +13,10 @@ os.environ["OAUTH2_DEMO_CLIENT_ID"] = ""
 os.environ["OAUTH2_DEMO_REDIRECT_URI"] = ""
 os.environ["OAUTH2_DEMO_SCOPE"] = ""
 os.environ["OAUTH2_DEMO_CLIENT_SECRET"] = ""
+os.environ["OIDC_DEMO_CLIENT_ID"] = ""
+os.environ["OIDC_DEMO_CLIENT_SECRET"] = ""
+os.environ["OIDC_DEMO_REDIRECT_URI"] = ""
+os.environ["OIDC_DEMO_SCOPE"] = ""
 
 
 from affp.settings import *  # noqa

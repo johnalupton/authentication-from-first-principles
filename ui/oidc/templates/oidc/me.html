@@ -1,0 +1,128 @@
+{% load static %}
+
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>OIDC identity result</title>
+    <link rel="stylesheet" href="{% static 'css/styles.css' %}">
+</head>
+<body>
+    <nav>
+        <a href="{% url 'oidc:login' %}">Restart OIDC flow</a>
+    </nav>
+
+    <main>
+        <section class="card">
+            <p class="eyebrow">OIDC client</p>
+
+            <h1>Step 5: Use the ID token</h1>
+
+            <p>
+                This page represents the OIDC client using the stored and
+                validated ID token to identify the authenticated user.
+            </p>
+
+            <p>
+                Unlike OAuth2, the client does not need to call a protected
+                resource just to know who authenticated. The ID token is the
+                signed identity assertion.
+            </p>
+        </section>
+
+        <section class="card">
+            <h2>Stored token set</h2>
+
+            <dl class="data-list">
+                <dt>Local user</dt>
+                <dd><code>{{ resource_owner.email }}</code></dd>
+
+                <dt>Client</dt>
+                <dd><code>{{ client.name }}</code></dd>
+
+                <dt>Scope</dt>
+                <dd><code>{{ scope }}</code></dd>
+
+                <dt>Token type</dt>
+                <dd><code>{{ token_type }}</code></dd>
+
+                <dt>Access token</dt>
+                <dd><code>{{ masked_access_token }}</code></dd>
+
+                <dt>ID token</dt>
+                <dd><code>{{ masked_id_token }}</code></dd>
+            </dl>
+        </section>
+        <section class="card">
+            <h2>Raw ID token</h2>
+
+            <p>
+                This is the full JWT returned by the OIDC token endpoint. It has three
+                dot-separated parts:
+                <code>header.payload.signature</code>.
+            </p>
+
+            <pre class="token-block"><code>{{ raw_id_token }}</code></pre>
+        </section>
+        <section class="card">
+            <h2>Validated ID token claims</h2>
+
+            <dl class="data-list">
+                <dt>iss</dt>
+                <dd><code>{{ id_token_claims.iss }}</code></dd>
+
+                <dt>sub</dt>
+                <dd><code>{{ id_token_claims.sub }}</code></dd>
+
+                <dt>aud</dt>
+                <dd><code>{{ id_token_claims.aud }}</code></dd>
+
+                <dt>iat</dt>
+                <dd><code>{{ id_token_claims.iat }}</code></dd>
+
+                <dt>exp</dt>
+                <dd><code>{{ id_token_claims.exp }}</code></dd>
+
+                <dt>nonce</dt>
+                <dd><code>{{ id_token_claims.nonce }}</code></dd>
+
+                <dt>email</dt>
+                <dd><code>{{ id_token_claims.email }}</code></dd>
+
+                <dt>name</dt>
+                <dd><code>{{ id_token_claims.name }}</code></dd>
+            </dl>
+        </section>
+
+        <section class="card">
+            <h2>Identity correlation key</h2>
+
+            <p>
+                In a real “Sign in with Google” style flow, the client should
+                map the external identity using issuer plus subject, not email
+                alone.
+            </p>
+
+            <dl class="data-list">
+                <dt>External identity key</dt>
+                <dd><code>{{ subject_key }}</code></dd>
+            </dl>
+        </section>
+
+        <section class="card">
+            <h2>What this proves</h2>
+
+            <p>
+                The OIDC client has accepted a signed identity assertion from
+                the provider. The access token is still for APIs, but the ID
+                token is for the client.
+            </p>
+
+            <p>
+                This is the key difference from OAuth2: OIDC standardises how
+                the client learns who authenticated.
+            </p>
+        </section>
+    </main>
+</body>
+</html>

@@ -1,0 +1,108 @@
+{% load static %}
+
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>OIDC token exchange step</title>
+    <link rel="stylesheet" href="{% static 'css/styles.css' %}">
+</head>
+<body>
+    <nav>
+        <a href="{% url 'oidc:login' %}">Restart OIDC flow</a>
+        <a href="{% url 'oidc:me' %}">OIDC me</a>
+    </nav>
+
+    <main>
+        <section class="card">
+            <p class="eyebrow">OIDC client</p>
+
+            <h1>Step 4: Exchange code for tokens</h1>
+
+            <p>
+                This page represents the OIDC client exchanging the
+                authorisation code for tokens.
+            </p>
+
+            <p>
+                The token endpoint returned both an access token and an ID
+                token. The client validated the ID token signature, issuer,
+                audience, expiry, and nonce before storing the token set.
+            </p>
+        </section>
+
+        <section class="card">
+            <h2>Token exchange result</h2>
+
+            <dl class="data-list">
+                <dt>Resource owner</dt>
+                <dd><code>{{ resource_owner.email }}</code></dd>
+
+                <dt>Client</dt>
+                <dd><code>{{ client.name }}</code></dd>
+
+                <dt>Token type</dt>
+                <dd><code>{{ token_type }}</code></dd>
+
+                <dt>Scope</dt>
+                <dd><code>{{ scope }}</code></dd>
+
+                <dt>Expires in</dt>
+                <dd><code>{{ expires_in }} seconds</code></dd>
+
+                <dt>Access token</dt>
+                <dd><code>{{ masked_access_token }}</code></dd>
+
+                <dt>ID token</dt>
+                <dd><code>{{ masked_id_token }}</code></dd>
+            </dl>
+        </section>
+
+        <section class="card">
+            <h2>Validated ID token claims</h2>
+
+            <dl class="data-list">
+                <dt>iss</dt>
+                <dd><code>{{ id_token_claims.iss }}</code></dd>
+
+                <dt>sub</dt>
+                <dd><code>{{ id_token_claims.sub }}</code></dd>
+
+                <dt>aud</dt>
+                <dd><code>{{ id_token_claims.aud }}</code></dd>
+
+                <dt>iat</dt>
+                <dd><code>{{ id_token_claims.iat }}</code></dd>
+
+                <dt>exp</dt>
+                <dd><code>{{ id_token_claims.exp }}</code></dd>
+
+                <dt>nonce</dt>
+                <dd><code>{{ id_token_claims.nonce }}</code></dd>
+
+                <dt>email</dt>
+                <dd><code>{{ id_token_claims.email }}</code></dd>
+
+                <dt>name</dt>
+                <dd><code>{{ id_token_claims.name }}</code></dd>
+            </dl>
+        </section>
+
+        <section class="card">
+            <h2>Next step</h2>
+
+            <p>
+                Continue to the OIDC identity page. That page will show the
+                identity claims the client has accepted from the validated ID
+                token.
+            </p>
+
+            <form method="get" action="{% url 'oidc:me' %}">
+                <button type="submit">
+                    Continue to OIDC me
+                </button>
+            </form>
+        </section>
+    </main>
+</body>
+</html>

@@ -1,0 +1,89 @@
+{% load static %}
+
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>OIDC provider authorisation step</title>
+    <link rel="stylesheet" href="{% static 'css/styles.css' %}">
+</head>
+<body>
+    <nav>
+        <a href="{% url 'oidc:login' %}">Restart OIDC flow</a>
+        <a href="{% url 'oidc:me' %}">OIDC me</a>
+    </nav>
+
+    <main>
+        <section class="card">
+            <p class="eyebrow">OIDC provider</p>
+
+            <h1>Step 2: Validate authentication request</h1>
+
+            <p>
+                This page represents the OIDC provider validating the
+                front-channel authentication request from the client.
+            </p>
+
+            <p>
+                OIDC reuses the OAuth2 authorisation code flow, but the request
+                must include <code>openid</code> scope and a <code>nonce</code>.
+            </p>
+        </section>
+
+        <section class="card">
+            <h2>Validated request</h2>
+
+            <dl class="data-list">
+                <dt>Resource owner</dt>
+                <dd><code>{{ resource_owner.email }}</code></dd>
+
+                <dt>response_type</dt>
+                <dd><code>{{ response_type }}</code></dd>
+
+                <dt>Client</dt>
+                <dd><code>{{ client.name }}</code></dd>
+
+                <dt>client_id</dt>
+                <dd><code>{{ client.client_id }}</code></dd>
+
+                <dt>redirect_uri</dt>
+                <dd><code>{{ redirect_uri }}</code></dd>
+
+                <dt>scope</dt>
+                <dd><code>{{ scope }}</code></dd>
+
+                <dt>state</dt>
+                <dd><code>{{ state }}</code></dd>
+
+                <dt>nonce</dt>
+                <dd><code>{{ nonce }}</code></dd>
+            </dl>
+        </section>
+
+        <section class="card">
+            <h2>Next step</h2>
+
+            <p>
+                Continue to issue a short-lived OIDC authorisation code. The
+                nonce will be stored with the code so it can later be included
+                in the ID token.
+            </p>
+
+            <form method="post" action="{% url 'oidc:authorize' %}">
+                {% csrf_token %}
+
+                <input type="hidden" name="response_type" value="{{ response_type }}">
+                <input type="hidden" name="client_id" value="{{ client.client_id }}">
+                <input type="hidden" name="redirect_uri" value="{{ redirect_uri }}">
+                <input type="hidden" name="scope" value="{{ scope }}">
+                <input type="hidden" name="state" value="{{ state }}">
+                <input type="hidden" name="nonce" value="{{ nonce }}">
+
+                <button type="submit">
+                    Issue authorisation code and return to client
+                </button>
+            </form>
+        </section>
+    </main>
+</body>
+</html>
