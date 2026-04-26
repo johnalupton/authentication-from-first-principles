@@ -76,3 +76,6 @@ csu:
 
 create-cookie-user:
 	$(DJANGO_MANAGE) create_cookie_user --email "$(EMAIL)" --display-name "$(DISPLAYNAME)"
+
+create-oauth2-client:
+	$(DJANGO_MANAGE) create_oauth2_client --name "$(NAME)" --redirect-uri "http://localhost:8001/oauth2/callback/"

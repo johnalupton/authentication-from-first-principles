@@ -8,4 +8,5 @@ from django.urls import include, path
 urlpatterns = [
     path("health/", health),
     path("cookie-auth/", include("cookie_auth.urls")),
+    path("oauth2/", include("oauth2.urls")),
 ]

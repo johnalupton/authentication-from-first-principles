@@ -9,6 +9,10 @@ os.environ["POSTGRES_USER"] = ""
 os.environ["POSTGRES_PASSWORD"] = ""
 os.environ["POSTGRES_HOST"] = ""
 os.environ["POSTGRES_PORT"] = ""
+os.environ["OAUTH2_DEMO_CLIENT_ID"] = ""
+os.environ["OAUTH2_DEMO_REDIRECT_URI"] = ""
+os.environ["OAUTH2_DEMO_SCOPE"] = ""
+os.environ["OAUTH2_DEMO_CLIENT_SECRET"] = ""
 
 
 from affp.settings import *  # noqa
